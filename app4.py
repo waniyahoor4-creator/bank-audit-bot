@@ -4,7 +4,7 @@ import pypdf
 import re
 import io
 
-st.set_page_config(page_title="Tax Audit Bot", layout="centered", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Tax Audit Bot", layout="centered")
 st.title("📊 Custom Tax Audit Bot (Income vs Family Transfers)")
 st.write("Meezan Bank ki PDF upload karein, family names filter karein aur final Excel report download karein.")
 
@@ -100,8 +100,7 @@ if df_result is not None:
     actual_income = credits_df[credits_df['Tax Category'] == 'Actual Income (Taxable)']['Amount (PKR)'].sum()
     family_transfer = credits_df[credits_df['Tax Category'] == 'Family / Personal Transfer (Non-Taxable)']['Amount (PKR)'].sum()
     
-    # Mobile responsive columns
-col1, col2 = st.columns([1, 1])
+    col1, col2 = st.columns(2)
     col1.metric(label="💰 Total Actual Income (Taxable)", value=f"PKR {actual_income:,.2f}")
     col2.metric(label="🏠 Total Family Transfers (Non-Taxable)", value=f"PKR {family_transfer:,.2f}")
     
