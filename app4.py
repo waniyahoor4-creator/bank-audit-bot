@@ -4,7 +4,7 @@ import pypdf
 import re
 import io
 
-st.set_page_config(page_title="Tax Audit Bot", layout="wide")
+st.set_page_config(page_title="Tax Audit Bot", layout="centered")
 st.title("📊 Custom Tax Audit Bot (Income vs Family Transfers)")
 st.write("Meezan Bank ki PDF upload karein, family names filter karein aur final Excel report download karein.")
 
